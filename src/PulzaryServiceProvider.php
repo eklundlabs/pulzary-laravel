@@ -1,22 +1,22 @@
 <?php
 
-namespace Eklund\Monitor\Laravel;
+namespace Pulzary\Laravel;
 
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 
-class MonitorServiceProvider extends ServiceProvider
+class PulzaryServiceProvider extends ServiceProvider
 {
     private const LOG_LEVELS = ['debug' => 0, 'info' => 1, 'notice' => 2, 'warning' => 3, 'error' => 4, 'critical' => 5, 'alert' => 6, 'emergency' => 7];
 
     public function register(): void
     {
-        $this->mergeConfigFrom(__DIR__ . '/../config/eklund-monitor.php', 'eklund-monitor');
+        $this->mergeConfigFrom(__DIR__ . '/../config/pulzary.php', 'pulzary');
 
         $this->app->singleton(Recorder::class, function ($app) {
-            $c = $app['config']['eklund-monitor'];
+            $c = $app['config']['pulzary'];
             $t = $c['transport'] ?? [];
             return new Recorder(
                 new Transport(
@@ -40,12 +40,12 @@ class MonitorServiceProvider extends ServiceProvider
     public function boot(): void
     {
         if ($this->app->runningInConsole()) {
-            $this->publishes([__DIR__ . '/../config/eklund-monitor.php' => config_path('eklund-monitor.php')], 'eklund-monitor-config');
+            $this->publishes([__DIR__ . '/../config/pulzary.php' => config_path('pulzary.php')], 'pulzary-config');
             // registered before the checks below, so it can explain a missing key
             $this->commands([Console\TestCommand::class]);
         }
 
-        $config = $this->app['config']['eklund-monitor'];
+        $config = $this->app['config']['pulzary'];
         if (! ($config['enabled'] ?? false) || empty($config['token'])) {
             return;
         }
@@ -193,7 +193,7 @@ class MonitorServiceProvider extends ServiceProvider
                     'job_trace_id' => $jobId,
                     'delay' => $payload['delay'] ?? null,
                 ], fn ($v) => $v !== null));
-                return ['eklund_monitor' => ['id' => $jobId, 'parent' => $r->currentId()]];
+                return ['pulzary' => ['id' => $jobId, 'parent' => $r->currentId()]];
             } catch (\Throwable) {
                 return [];
             }
@@ -202,11 +202,11 @@ class MonitorServiceProvider extends ServiceProvider
         $events->listen(\Illuminate\Queue\Events\JobProcessing::class, self::safe(function ($e) use ($r) {
             $payload = $e->job->payload();
             $attempt = $e->job->attempts();
-            $id = $payload['eklund_monitor']['id'] ?? null;
+            $id = $payload['pulzary']['id'] ?? null;
             if ($id && $attempt > 1) {
                 $id .= '-' . $attempt;
             }
-            $r->start('job', $e->job->resolveName(), null, $id, $payload['eklund_monitor']['parent'] ?? $r->currentId(), [
+            $r->start('job', $e->job->resolveName(), null, $id, $payload['pulzary']['parent'] ?? $r->currentId(), [
                 'queue' => $e->job->getQueue(),
                 'connection' => $e->connectionName,
                 'attempt' => $attempt,

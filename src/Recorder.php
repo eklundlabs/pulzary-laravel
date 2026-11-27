@@ -1,6 +1,6 @@
 <?php
 
-namespace Eklund\Monitor\Laravel;
+namespace Pulzary\Laravel;
 
 /**
  * Collects traces and the spans inside them. Framework-agnostic: the service

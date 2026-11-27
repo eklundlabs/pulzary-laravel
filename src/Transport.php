@@ -1,12 +1,12 @@
 <?php
 
-namespace Eklund\Monitor\Laravel;
+namespace Pulzary\Laravel;
 
 /**
- * Delivers batches to the Eklund Monitor server. Never throws: monitoring must never be
+ * Delivers batches to the Pulzary server. Never throws: monitoring must never be
  * the reason an app fails. When the server can't be reached, sending pauses
  * for a while (shared across PHP processes through a small marker file), so a
- * dead Eklund Monitor server doesn't hold every PHP worker for the connect timeout.
+ * dead Pulzary server doesn't hold every PHP worker for the connect timeout.
  */
 class Transport
 {
@@ -19,7 +19,7 @@ class Transport
         private ?string $backoffFile = null,
     ) {
         $this->url = rtrim($this->url, '/') . '/ingest';
-        $this->backoffFile ??= sys_get_temp_dir() . '/eklund-monitor-backoff-' . substr(md5($this->url), 0, 8);
+        $this->backoffFile ??= sys_get_temp_dir() . '/pulzary-backoff-' . substr(md5($this->url), 0, 8);
     }
 
     /** @param array<string, mixed> $batch */
@@ -39,7 +39,7 @@ class Transport
             $headers = [
                 'Content-Type: application/json',
                 'Authorization: Bearer ' . $this->token,
-                'User-Agent: pulzary-laravel/0.1',
+                'User-Agent: pulzary-laravel/0.2',
             ];
             if (function_exists('gzencode') && strlen($json) > 1024) {
                 $gz = gzencode($json, 6);
@@ -67,7 +67,7 @@ class Transport
     }
 
     /**
-     * Ask the server whether this key works. Used by `php artisan monitor:test`,
+     * Ask the server whether this key works. Used by `php artisan pulzary:test`,
      * so it waits longer than normal sends and reports what went wrong.
      *
      * @param  array<string, mixed>  $info
@@ -81,7 +81,7 @@ class Transport
             'Content-Type: application/json',
             'Accept: application/json',
             'Authorization: Bearer ' . $this->token,
-            'User-Agent: pulzary-laravel/0.1',
+            'User-Agent: pulzary-laravel/0.2',
         ];
         $status = 0;
         $error = null;

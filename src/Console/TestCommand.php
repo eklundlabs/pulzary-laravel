@@ -1,30 +1,30 @@
 <?php
 
-namespace Eklund\Monitor\Laravel\Console;
+namespace Pulzary\Laravel\Console;
 
-use Eklund\Monitor\Laravel\Transport;
+use Pulzary\Laravel\Transport;
 use Illuminate\Console\Command;
 
 class TestCommand extends Command
 {
-    protected $signature = 'monitor:test';
+    protected $signature = 'pulzary:test';
 
-    protected $description = 'Check that this app can reach Eklund Monitor with its site key';
+    protected $description = 'Check that this app can reach Pulzary with its site key';
 
     public function handle(): int
     {
-        $config = (array) config('eklund-monitor');
+        $config = (array) config('pulzary');
         $url = (string) ($config['url'] ?? '');
         $key = (string) ($config['token'] ?? '');
 
         if ($url === '') {
-            return $this->failWith('EKLUND_MONITOR_URL is not set. Add the address of your Eklund Monitor server to .env.');
+            return $this->failWith('PULZARY_URL is not set. Add the address of your Pulzary server to .env.');
         }
         if ($key === '') {
-            return $this->failWith('EKLUND_MONITOR_KEY is not set. Copy the key from the site\'s page in the dashboard into .env.');
+            return $this->failWith('PULZARY_KEY is not set. Copy the key from the site\'s page in the dashboard into .env.');
         }
         if (! ($config['enabled'] ?? true)) {
-            $this->components->warn('Monitoring is turned off (EKLUND_MONITOR_ENABLED=false). Testing the connection anyway.');
+            $this->components->warn('Monitoring is turned off (PULZARY_ENABLED=false). Testing the connection anyway.');
         }
 
         $this->components->info('Sending a test ping to ' . rtrim($url, '/'));
@@ -50,13 +50,13 @@ class TestCommand extends Command
         }
 
         if ($status === 0) {
-            return $this->failWith("Could not reach {$url}" . ($result['error'] ? ": {$result['error']}" : '') . '. Check EKLUND_MONITOR_URL and that the monitor is running.');
+            return $this->failWith("Could not reach {$url}" . ($result['error'] ? ": {$result['error']}" : '') . '. Check PULZARY_URL and that Pulzary is running.');
         }
         if ($status === 401) {
-            return $this->failWith('The monitor rejected the key. Copy it again from the site\'s page in the dashboard.');
+            return $this->failWith('Pulzary rejected the key. Copy it again from the site\'s page in the dashboard.');
         }
 
-        return $this->failWith("The monitor answered {$status}" . ($message ? ": {$message}" : '') . '.');
+        return $this->failWith("Pulzary answered {$status}" . ($message ? ": {$message}" : '') . '.');
     }
 
     private function failWith(string $message): int
