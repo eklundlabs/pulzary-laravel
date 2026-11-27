@@ -8,11 +8,8 @@ Works with Laravel 10 to 13 on PHP 8.1 or newer.
 
 ## Install
 
-The package isn't on Packagist, so tell Composer where it lives first:
-
 ```sh
-composer config repositories.pulzary vcs https://github.com/eklundlabs/pulzary-laravel
-composer require eklundlabs/pulzary-laravel:^0.2
+composer require eklundlabs/pulzary-laravel
 ```
 
 Add a site in the Pulzary dashboard and copy its URL and key into `.env`:
