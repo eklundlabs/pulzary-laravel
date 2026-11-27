@@ -1,5 +1,5 @@
 {
-    "name": "eklund/monitor-laravel",
+    "name": "eklundlabs/monitor-laravel",
     "description": "Send requests, jobs, queries, events and exceptions from a Laravel app to a self-hosted Eklund Monitor server.",
     "type": "library",
     "license": "MIT",
