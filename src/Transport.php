@@ -39,7 +39,7 @@ class Transport
             $headers = [
                 'Content-Type: application/json',
                 'Authorization: Bearer ' . $this->token,
-                'User-Agent: eklund-monitor-laravel/0.1',
+                'User-Agent: pulzary-laravel/0.1',
             ];
             if (function_exists('gzencode') && strlen($json) > 1024) {
                 $gz = gzencode($json, 6);
@@ -81,7 +81,7 @@ class Transport
             'Content-Type: application/json',
             'Accept: application/json',
             'Authorization: Bearer ' . $this->token,
-            'User-Agent: eklund-monitor-laravel/0.1',
+            'User-Agent: pulzary-laravel/0.1',
         ];
         $status = 0;
         $error = null;

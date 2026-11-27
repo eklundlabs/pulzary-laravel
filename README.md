@@ -11,8 +11,8 @@ Works with Laravel 10 to 13 on PHP 8.1 or newer.
 The package isn't on Packagist, so tell Composer where it lives first:
 
 ```sh
-composer config repositories.eklund-monitor vcs https://github.com/eklundlabs/pulzary-laravel
-composer require eklundlabs/monitor-laravel:^0.1
+composer config repositories.pulzary vcs https://github.com/eklundlabs/pulzary-laravel
+composer require eklundlabs/pulzary-laravel:^0.1
 ```
 
 Add a site in the Eklund Monitor dashboard and copy its URL and key into `.env`:
