@@ -1,0 +1,27 @@
+{
+    "name": "eklund/monitor-laravel",
+    "description": "Send requests, jobs, queries, events and exceptions from a Laravel app to a self-hosted Eklund Monitor server.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.1",
+        "illuminate/support": "^10.0|^11.0|^12.0|^13.0"
+    },
+    "suggest": {
+        "ext-curl": "Faster, gzip-compressed delivery to the Eklund Monitor server",
+        "ext-zlib": "Compresses batches before sending"
+    },
+    "autoload": {
+        "psr-4": {
+            "Eklund\\Monitor\\Laravel\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Eklund\\Monitor\\Laravel\\MonitorServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable"
+}
